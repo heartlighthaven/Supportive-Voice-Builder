@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supportive Voice Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="tool-container">
+    <section class="tool-card">
+      <div class="tool-header">
+        <p class="eyebrow">☾</p>
+        <p class="tool-path">Support</p>
+        <h1>Supportive Voice Builder</h1>
+        <p class="intro">
+          Create a voice you can return to when things feel tender, overwhelming, or unclear.
+          This is a space to practice speaking to yourself with kindness, honesty, and care.
+        </p>
+        <p class="sub-note">
+          You do not need to get it perfect. You are building a voice that feels safe to come back to.
+        </p>
+      </div>
+
+      <section class="inner-panel">
+        <div class="progress-wrap">
+          <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="step-pill" id="stepLabel">Step 1 of 4</div>
+        </div>
+
+        <form id="voiceForm">
+          <!-- STEP 1 -->
+          <section class="step active" data-step="0">
+            <h2>Connect to the Moment</h2>
+            <p class="step-intro">
+              Start with what feels present right now. You do not need the perfect words, just something honest.
+            </p>
+
+            <label for="feelingNow">What am I feeling right now?</label>
+            <textarea
+              id="feelingNow"
+              placeholder="Example: overwhelmed, sad, tense, discouraged, tender, anxious..."
+            ></textarea>
+
+            <label for="hardNow">What feels hard?</label>
+            <textarea
+              id="hardNow"
+              placeholder="Example: I feel like I should be handling this better. I feel alone in it. I do not know what to do next..."
+            ></textarea>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="step" data-step="1">
+            <h2>Identify the Need</h2>
+            <p class="step-intro">
+              Notice what kind of support would actually help right now. You can choose more than one.
+            </p>
+
+            <div class="need-grid" id="needOptions">
+              <button type="button" class="need-card" data-value="Comfort">Comfort</button>
+              <button type="button" class="need-card" data-value="Reassurance">Reassurance</button>
+              <button type="button" class="need-card" data-value="Permission">Permission</button>
+              <button type="button" class="need-card" data-value="Encouragement">Encouragement</button>
+              <button type="button" class="need-card" data-value="Understanding">Understanding</button>
+            </div>
+
+            <div class="selected-box">
+              <h3>What you selected</h3>
+              <p id="selectedNeedsText">No need selected yet.</p>
+            </div>
+
+            <label for="otherNeed">Anything else you need right now?</label>
+            <textarea
+              id="otherNeed"
+              placeholder="Example: rest, softness, clarity, space, steadiness, patience..."
+            ></textarea>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="step" data-step="2">
+            <h2>Create Your Voice</h2>
+            <p class="step-intro">
+              Write 2–3 sentences to yourself that feel kind, supportive, and honest.
+            </p>
+
+            <div class="support-library">
+              <h3>Need help finding the words?</h3>
+              <div class="support-chips">
+                <button type="button" class="support-chip" data-text="It’s okay that this is hard.">It’s okay that this is hard.</button>
+                <button type="button" class="support-chip" data-text="You do not have to have it all figured out right now.">You do not have to have it all figured out right now.</button>
+                <button type="button" class="support-chip" data-text="I’m here with you in this.">I’m here with you in this.</button>
+                <button type="button" class="support-chip" data-text="You are allowed to go gently.">You are allowed to go gently.</button>
+                <button type="button" class="support-chip" data-text="This moment does not define you.">This moment does not define you.</button>
+                <button type="button" class="support-chip" data-text="You are allowed to need care too.">You are allowed to need care too.</button>
+              </div>
+            </div>
+
+            <label for="voiceText">Write your supportive voice</label>
+            <textarea
+              id="voiceText"
+              placeholder="Example: It’s okay that this feels hard. You do not need to solve everything right now. I’m here with you, and we can take this one step at a time..."
+            ></textarea>
+
+            <label for="shortPhrase">Create a short phrase you can return to daily</label>
+            <input
+              id="shortPhrase"
+              type="text"
+              placeholder="Example: I can meet myself gently."
+            />
+          </section>
+
+          <!-- STEP 4 -->
+          <section class="step" data-step="3">
+            <h2>Anchor It</h2>
+            <p class="step-intro">
+              Let the words land. This step helps the voice become something you can actually return to.
+            </p>
+
+            <div class="anchor-card">
+              <h3>Try this gently</h3>
+              <ul class="anchor-list">
+                <li>Repeat your supportive voice slowly.</li>
+                <li>Imagine saying it to a younger version of you.</li>
+                <li>Notice what happens in your body as you read it.</li>
+              </ul>
+            </div>
+
+            <label for="bodyNotice">How does this feel in your body?</label>
+            <textarea
+              id="bodyNotice"
+              placeholder="Example: softer, emotional, resistant, calmer, tight at first, then a little more settled..."
+            ></textarea>
+
+            <label for="whatStayed">What part of this voice feels most supportive?</label>
+            <textarea
+              id="whatStayed"
+              placeholder="Example: The permission to go gently. The reminder that I do not have to do it all alone..."
+            ></textarea>
+          </section>
+
+          <div class="nav-buttons">
+            <button type="button" id="backBtn" class="secondary-btn">Back</button>
+            <button type="button" id="nextBtn" class="primary-btn">Next</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="result" class="result-card hidden" aria-live="polite">
+        <h2>Your Supportive Voice</h2>
+
+        <div class="result-block">
+          <h3>What You’re Feeling</h3>
+          <p id="resultFeelingNow"></p>
+        </div>
+
+        <div class="result-block">
+          <h3>What Feels Hard</h3>
+          <p id="resultHardNow"></p>
+        </div>
+
+        <div class="result-block">
+          <h3>What You Need</h3>
+          <p id="resultNeeds"></p>
+        </div>
+
+        <div class="result-block highlight">
+          <h3>Your Supportive Voice</h3>
+          <p id="resultVoice"></p>
+        </div>
+
+        <div class="result-block anchor-tone">
+          <h3>Your Daily Return Phrase</h3>
+          <p id="resultShortPhrase"></p>
+        </div>
+
+        <div class="result-block">
+          <h3>How It Landed in Your Body</h3>
+          <p id="resultBodyNotice"></p>
+        </div>
+
+        <div class="result-block reflection">
+          <h3>What Feels Most Supportive</h3>
+          <p id="resultWhatStayed"></p>
+        </div>
+
+        <div class="result-block grounding">
+          <h3>Gentle Closing Reflection</h3>
+          <p id="resultReflection"></p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="copyBtn" class="primary-btn">Copy My Supportive Voice</button>
+          <button type="button" id="resetBtn" class="secondary-btn">Start Again</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="copyMessage" class="copy-message">Copied</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
